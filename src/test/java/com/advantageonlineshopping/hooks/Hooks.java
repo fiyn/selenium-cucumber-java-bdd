@@ -51,11 +51,11 @@ public class Hooks {
                 WebDriverManager.chromedriver().setup();
                 ChromeOptions chromeOptions = new ChromeOptions();
                 // Remove --headless if you want to see the browser
-                // chromeOptions.addArguments("--headless=new");
-                chromeOptions.addArguments("--start-maximized");
-                chromeOptions.addArguments("--disable-notifications");
+                chromeOptions.addArguments("--headless=new");
+                // chromeOptions.addArguments("--start-maximized");
+                // chromeOptions.addArguments("--disable-notifications");
                 // Fixes potential sandbox display issues on some Windows systems
-                chromeOptions.addArguments("--remote-allow-origins=*");
+                // chromeOptions.addArguments("--remote-allow-origins=*");
                 driver = new ChromeDriver(chromeOptions);
             }
         }

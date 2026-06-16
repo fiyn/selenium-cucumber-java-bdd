@@ -14,10 +14,11 @@ Feature: Purchase Speaker Product
     When I navigate to the SPEAKERS category
     And I select the first available speaker product
     And I add the product to the cart
+    And I proceed to cart page and verify the product is added to the cart
     And I proceed to checkout
     And I enter credit card payment details
       | cardNumber       | cvv | expiryMonth | expiryYear | cardHolder  |
-      | 1234567891011121 | 123 | June        | 2026       | Test User   |
+      | 123456789101 | 718 | 06        | 2032      | Test User   |
     And I submit the payment
     Then the order should be placed successfully
     And I logout from the application

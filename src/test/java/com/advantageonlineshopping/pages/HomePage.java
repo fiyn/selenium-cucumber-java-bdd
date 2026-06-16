@@ -39,6 +39,7 @@ public class HomePage extends BasePage {
     }
 
     public boolean isUserLoggedIn() {
+        waitForLoaderToDisappear();
         return isDisplayed(usernameDisplay);
     }
 }

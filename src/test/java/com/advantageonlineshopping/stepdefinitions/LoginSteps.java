@@ -2,11 +2,7 @@ package com.advantageonlineshopping.stepdefinitions;
 
 import com.advantageonlineshopping.hooks.Hooks;
 import com.advantageonlineshopping.pages.*;
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
-
-import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

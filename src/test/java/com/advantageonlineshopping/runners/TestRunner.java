@@ -12,7 +12,7 @@ import static io.cucumber.junit.platform.engine.Constants.*;
 // 2. Point glue strictly to your stepdefinitions package path
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, 
         value = "com.advantageonlineshopping.stepdefinitions, com.advantageonlineshopping.hooks")
-// 3. Make sure the tag matches a tag that actually exists in your login.feature file
-@ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME, value = "@login") 
+// 3. Tag matches a tag that actually exists in your selected .feature file
+@ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME, value = "@purchase") 
 public class TestRunner {
 }

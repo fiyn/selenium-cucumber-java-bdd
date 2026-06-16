@@ -3,12 +3,8 @@ package com.advantageonlineshopping.pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage {
-
-    @FindBy(css = "div.loader")
-    private WebElement globalLoader;
 
     @FindBy(xpath = "//input[@name='username']")
     private WebElement usernameField;
@@ -34,17 +30,17 @@ public class LoginPage extends BasePage {
 
     public void login(String username, String password) {
         // Type credentials safely
+        waitForLoaderToDisappear();
+        
         type(usernameField, username);
         type(passwordField, password);
+
+        waitForLoaderToDisappear();
         click(rememberMeCheckbox);
-        
-        try {
-            wait.until(ExpectedConditions.invisibilityOf(globalLoader));
-        } catch (Exception e) {
-            // If it fails or times out, proceed anyway to let JS click handle it
-        }
         
         // BYPASS THE LOADER: Force the click via JavaScript
         jsClick(signInButton);
+
+        waitForLoaderToDisappear();
     }
 }

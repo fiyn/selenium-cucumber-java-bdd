@@ -4,6 +4,8 @@ import com.advantageonlineshopping.hooks.Hooks;
 import com.advantageonlineshopping.pages.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Map;
@@ -11,6 +13,8 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class PurchaseSteps {
+
+    private static final Logger log = LoggerFactory.getLogger(PurchaseSteps.class);
 
     // Reuse driver from Hooks — single source of truth
     private final HomePage homePage = new HomePage(Hooks.driver);
@@ -20,6 +24,7 @@ public class PurchaseSteps {
     private final CartPage cartPage = new CartPage(Hooks.driver);
     private final CheckoutPage checkoutPage = new CheckoutPage(Hooks.driver);
     private final OrderConfirmationPage confirmationPage = new OrderConfirmationPage(Hooks.driver);
+    String productName;
 
     @Given("I am on the Advantage Online Shopping homepage")
     public void iAmOnTheHomepage() {
@@ -29,13 +34,11 @@ public class PurchaseSteps {
 
     @Given("I am logged in with valid credentials")
     public void iAmLoggedInWithValidCredentials() throws Exception {
-        java.util.Properties config = new java.util.Properties();
-        config.load(new java.io.FileInputStream("src/test/resources/config.properties"));
 
         homePage.clickUserIcon();
         loginPage.login(
-            config.getProperty("username"),
-            config.getProperty("password")
+            Hooks.getProperty("username"),
+            Hooks.getProperty("password")
         );
         assertThat(homePage.isUserLoggedIn())
             .as("User should be logged in after entering valid credentials")
@@ -49,21 +52,33 @@ public class PurchaseSteps {
 
     @When("I select the first available speaker product")
     public void iSelectFirstSpeaker() {
-        speakersPage.selectFirstProduct();
+        speakersPage.clickProductImageByName("Bose SoundLink Wireless Speaker");
+        // speakersPage.selectFirstProduct();
     }
 
     @When("I add the product to the cart")
     public void iAddProductToCart() {
+        productName = productPage.getProductName();
+        log.info("Selected product: {}", productName);
         productPage.addToCart();
+    }
+
+    @When("I proceed to cart page and verify the product is added to the cart")
+    public void iVerifyProductAddedToCart() {
+        log.info("Verifying product in cart: {}", productName);
+        assertThat(cartPage.getCartItemCount())
+            .as("Expected item count in cart")
+            .isEqualTo(1);
+
+        cartPage.proceedToCart();
     }
 
     @When("I proceed to checkout")
     public void iProceedToCheckout() {
-        // Navigate to cart page first, then checkout
-        Hooks.driver.get("https://advantageonlineshopping.com/#/shoppingCart");
-        assertThat(cartPage.hasItems())
-            .as("Cart should contain items before checkout")
+        assertThat(cartPage.isProductInCartTable(productName))
+            .as("Product should be in the cart")
             .isTrue();
+
         cartPage.proceedToCheckout();
     }
 

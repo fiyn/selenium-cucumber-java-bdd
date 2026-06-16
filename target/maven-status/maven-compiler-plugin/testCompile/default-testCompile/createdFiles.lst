@@ -1,12 +1,3 @@
-com\advantageonlineshopping\pages\OrderConfirmationPage.class
-com\advantageonlineshopping\pages\CheckoutPage.class
 com\advantageonlineshopping\stepdefinitions\LoginSteps.class
-com\advantageonlineshopping\pages\LoginPage.class
 com\advantageonlineshopping\stepdefinitions\PurchaseSteps.class
-com\advantageonlineshopping\pages\BasePage.class
-com\advantageonlineshopping\pages\HomePage.class
-com\advantageonlineshopping\pages\SpeakersPage.class
 com\advantageonlineshopping\hooks\Hooks.class
-com\advantageonlineshopping\pages\CartPage.class
-com\advantageonlineshopping\pages\ProductPage.class
-com\advantageonlineshopping\runners\TestRunner.class
