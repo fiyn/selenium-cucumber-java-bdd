@@ -53,7 +53,7 @@ To run a specific runner class (example):
 mvn -Dtest=com.advantageonlineshopping.runners.TestRunner test
 ```
 
-If your project uses Cucumber tags (see `src/test/resources/.../features`), you can configure the runner to filter by tags. Check the runner implementation (`src/test/java/.../runners/TestRunner.java`) for the exact system properties or annotations supported.
+The project uses Cucumber tags (see `src/test/resources/.../features`), so you can configure the runner to filter by tags. Check the runner implementation (`src/test/java/.../runners/TestRunner.java`) for the exact system properties or annotations supported.
 
 ## Test Reports
 
